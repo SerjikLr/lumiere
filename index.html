@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en" class="no-anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMIÈRE — Luxury Jewelry</title>
+<meta name="description" content="LUMIÈRE — luxury jewelry studio in Chișinău. Necklaces, rings, earrings and bracelets made by hand.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#310A0B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LUMIÈRE — Luxury Jewelry">
+<meta property="og:description" content="Timeless jewelry that captures the essence of elegance and celebrates the beauty of individuality.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<style>
+:root{
+  --bg:#310A0B; --deep:#230405; --card:#3B1012; --rose:#DDA28B; --accent:#FFA600;
+  --rose-80:rgba(221,162,139,.8); --rose-60:rgba(221,162,139,.6); --line:rgba(221,162,139,.28); --line-strong:rgba(221,162,139,.42);
+  --error:#F0907E;
+  --serif:'Playfair Display', Georgia, 'Times New Roman', serif;
+  --sans:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --ease-out:cubic-bezier(0,0,.58,1); --ease-in-out:cubic-bezier(.42,0,.58,1);
+  --t-hover:200ms; --t-overlay:300ms; --t-page:400ms; --t-intro:3s;
+  --u:min(1px, calc(100vw / 1440));
+  --gutter:clamp(20px, 7.2vw, 104px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none !important}
+.no-anim *,.no-anim *::before,.no-anim *::after{transition:none !important;animation:none !important}
+html{scroll-padding-top:130px;background:var(--bg)}
+html.locked{overflow:hidden}
+body{background:var(--bg);color:var(--rose);font-family:var(--serif);font-weight:400;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:clip}
+main{overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+h1,h2,h3{font-weight:400}
+ul{list-style:none}
+input[type="search"]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:16px;top:-60px;z-index:200;background:var(--rose);color:var(--bg);padding:10px 16px;font:500 14px var(--sans);border-radius:4px;transition:top .2s}
+.skip:focus{top:16px}
+.wrap{width:min(1232px, calc(100% - 2*var(--gutter)));margin:0 auto}
+.label{font:500 13px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.label.accent{color:var(--accent);font-size:14px}
+
+/* ---------- glass triangles (Figma "Glass" effect: blur 4, light 18°) ---------- */
+.glass{position:absolute;pointer-events:none;clip-path:url(#triClip);-webkit-clip-path:url(#triClip);background:linear-gradient(198deg,rgba(255,255,255,.12),rgba(217,217,217,.05) 42%,rgba(255,255,255,.03));-webkit-backdrop-filter:blur(4px) saturate(1.15) brightness(1.06);backdrop-filter:blur(4px) saturate(1.15) brightness(1.06)}
+.glass svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.glass path{fill:none;stroke:url(#glassEdge);stroke-width:2.2;vector-effect:non-scaling-stroke}
+
+/* ---------- header (“Bara de navigare”) ---------- */
+.site-header{position:sticky;top:0;z-index:40;padding:49px 0;transition:background var(--t-overlay) var(--ease-out),padding var(--t-overlay) var(--ease-out),box-shadow var(--t-overlay) var(--ease-out),opacity var(--t-intro) linear}
+.site-header.scrolled{background:rgba(49,10,11,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:18px 0;box-shadow:0 1px 0 var(--line)}
+.header-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:30px}
+.main-nav{display:flex;gap:32px}
+.main-nav a{position:relative;font-family:var(--sans);font-size:24px;line-height:30px;transition:color var(--t-hover) var(--ease-out)}
+.main-nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform var(--t-overlay) var(--ease-out)}
+.main-nav a[aria-current="page"]::after{transform:scaleX(1)}
+.main-nav a:hover{color:var(--accent)}
+.header-logo{display:none;font-size:24px;letter-spacing:.04em}
+.header-icons{justify-self:end;display:flex;gap:10px;align-items:center}
+.icon-btn{position:relative;display:grid;place-items:center;width:38px;height:38px;color:var(--rose);transition:color var(--t-hover) var(--ease-out)}
+.icon-btn:hover{color:var(--accent)}
+.menu-btn{justify-self:start;margin-left:-4px}
+.badge{position:absolute;top:0;right:-2px;min-width:18px;height:18px;border-radius:9px;background:var(--accent);color:var(--bg);font:500 11px/18px var(--sans);text-align:center;padding:0 5px;transition:transform var(--t-hover) var(--ease-out)}
+.badge.bump{transform:scale(1.35)}
+
+/* ---------- pages ---------- */
+.page{display:none}
+.page.active{display:block}
+.routed .page.active{animation:pageIn var(--t-page) var(--ease-out)}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;padding-top:21px;margin-bottom:56px}
+.eyebrow-logo{font-size:30px;line-height:1.3}
+.page-title{font-size:66px;line-height:1;margin-top:-2px}
+.page-sub{font-style:italic;font-size:20px;line-height:1.35;margin-top:22px;max-width:360px}
+.filters{display:flex;gap:40px;font-family:var(--sans);font-size:24px;flex-wrap:wrap;justify-content:flex-end}
+.filters button{line-height:30px;transition:color var(--t-hover) var(--ease-out)}
+.filters button:hover,.filters button.on{color:var(--accent)}
+
+/* ---------- home (design units: 1440 wide, header 128) ---------- */
+.stage{position:relative;max-width:1440px;margin:0 auto}
+.hero{height:calc(1058 * var(--u))}
+.hero > *{position:absolute;transition:transform var(--t-intro) linear,opacity var(--t-intro) linear}
+.hero-title{left:calc(97.2*var(--u));top:calc(139*var(--u));font-size:calc(150*var(--u));line-height:calc(200*var(--u));white-space:nowrap}
+.hero-sub{left:calc(108.2*var(--u));top:calc(313*var(--u));font-size:calc(42*var(--u));line-height:calc(55*var(--u));white-space:nowrap}
+.hero-desc{left:calc(108.2*var(--u));top:calc(416*var(--u));font-size:calc(30*var(--u));line-height:calc(40*var(--u))}
+.hero-more{left:calc(641*var(--u));top:calc(755*var(--u));font-size:calc(30*var(--u));line-height:calc(40*var(--u))}
+.hero-img{left:calc(686*var(--u));top:calc(39*var(--u));width:calc(792*var(--u));height:calc(603*var(--u));object-fit:cover;transform-origin:0 0}
+.hero .glass{width:calc(215.1*var(--u));height:calc(218.3*var(--u))}
+.tri-1{left:calc(107.6*var(--u));top:calc(147.2*var(--u));transform:translate(0,0) rotate(15deg)}
+.tri-2{left:calc(536.4*var(--u));top:calc(461.2*var(--u));transform:translate(0,0) rotate(110deg)}
+.pearl-card{left:calc(97*var(--u));top:calc(684*var(--u));width:calc(525*var(--u));height:calc(175*var(--u));border-radius:calc(33*var(--u));border:1px solid var(--rose);overflow:hidden;transition:transform var(--t-intro) linear,opacity var(--t-intro) linear,border-color var(--t-hover) var(--ease-out)}
+.pearl-card img{width:100%;height:100%;object-fit:cover;transition:transform 400ms var(--ease-out)}
+.pearl-card .go{position:absolute;right:calc(22*var(--u));top:calc(22*var(--u));width:30px;height:30px;color:var(--rose);transform:rotate(-24deg);transition:transform var(--t-hover) var(--ease-out),color var(--t-hover) var(--ease-out)}
+.pearl-card .tip{position:absolute;left:24px;bottom:18px;font:500 12px var(--sans);letter-spacing:.2em;opacity:0;transform:translateY(6px);transition:opacity var(--t-hover) var(--ease-out),transform var(--t-hover) var(--ease-out);text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.pearl-card:hover{border-color:var(--accent)}
+.pearl-card:hover img{transform:scale(1.06)}
+.pearl-card:hover .go{transform:rotate(0);color:var(--accent)}
+.pearl-card:hover .tip{opacity:1;transform:none}
+/* Intro (home 2) → Home (home 1): Smart animate, 3 s, linear */
+.hero.intro .hero-title,.hero.intro .hero-sub,.hero.intro .hero-desc{transform:translate(calc(-10*var(--u)),calc(22*var(--u)))}
+.hero.intro .tri-1{transform:translate(calc(33.4*var(--u)),calc(41.9*var(--u))) rotate(-27deg)}
+.hero.intro .tri-2{transform:translate(calc(-132.9*var(--u)),calc(224.7*var(--u))) rotate(154deg)}
+.hero.intro .hero-img{transform:translate(calc(34*var(--u)),calc(28*var(--u))) scale(1.0707)}
+.hero.intro .pearl-card{transform:translate(calc(1*var(--u)),calc(95*var(--u)))}
+.hero.intro .hero-more{transform:translate(calc(29*var(--u)),calc(95*var(--u)));opacity:0}
+body.intro-running .site-header{opacity:0}
+
+/* ---------- gallery ---------- */
+.gallery{height:calc(1058 * var(--u))}
+.gallery > *{position:absolute}
+.g-logo{left:calc(65*var(--u));top:calc(21*var(--u));font-size:calc(30*var(--u));line-height:calc(51*var(--u))}
+.g-title{left:calc(58*var(--u));top:calc(53*var(--u));font-size:calc(66*var(--u));line-height:calc(66*var(--u))}
+.g-sub{left:calc(58*var(--u));top:calc(140*var(--u));width:calc(290*var(--u));font-style:italic;font-size:calc(20*var(--u));line-height:calc(25.5*var(--u))}
+.g-note{font-style:italic;font-size:calc(20*var(--u));line-height:calc(25.5*var(--u))}
+.g-filters{top:calc(12*var(--u));left:0;right:0;height:calc(30*var(--u));font-family:var(--sans);font-size:calc(24*var(--u))}
+.g-filters button{position:absolute;top:0;line-height:calc(30*var(--u));white-space:nowrap;transition:color var(--t-hover) var(--ease-out)}
+.g-filters button:hover,.g-filters button.on{color:var(--accent)}
+.tile{overflow:hidden;background:var(--card);border:.5px solid #3F0505;transition:opacity 300ms var(--ease-out),filter 300ms var(--ease-out);cursor:zoom-in;z-index:1}
+.tile .ph{position:absolute;inset:0;background-repeat:no-repeat;background-size:var(--bs);background-position:var(--bp);transition:background-size 400ms var(--ease-out),background-position 400ms var(--ease-out)}
+.tile:hover .ph,.tile:focus-visible .ph{background-size:var(--hbs);background-position:var(--hbp)}
+.tile.dim{opacity:.15;filter:grayscale(.6);pointer-events:none}
+.gallery .glass{width:calc(162.1*var(--u));height:calc(164.6*var(--u));z-index:6}
+.g-mobile-head{display:none}
+
+/* ---------- product listing ---------- */
+.collection{position:relative}
+.collection-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:60px 50px}
+.card{display:block}
+.card .media{aspect-ratio:270/338;border-radius:12px;overflow:hidden;background:var(--card)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 400ms var(--ease-out)}
+.card:hover img{transform:scale(1.1)}
+.card .name{font-size:22px;line-height:1.25;margin-top:16px;transition:color var(--t-hover) var(--ease-out)}
+.card:hover .name{color:var(--accent)}
+.card .meta{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.card .price{font-style:italic;font-size:18px;opacity:.8}
+.card .arrow{font-family:var(--sans);font-size:20px;color:var(--accent);opacity:0;transform:translateX(-14px);transition:opacity var(--t-hover) var(--ease-out),transform var(--t-hover) var(--ease-out)}
+.card:hover .arrow{opacity:1;transform:none}
+.count{font:16px var(--sans);opacity:.6;text-align:center;margin:56px 0 110px}
+
+/* ---------- product detail ---------- */
+.crumbs{font:15px var(--sans);opacity:.6;padding-top:8px}
+.crumbs a:hover{color:var(--accent);opacity:1}
+.detail{display:grid;grid-template-columns:600px 1fr;gap:76px;margin-top:34px}
+.main-img{aspect-ratio:600/750;border-radius:16px;overflow:hidden;background:var(--card)}
+.main-img img{width:100%;height:100%;object-fit:cover;animation:fadeIn var(--t-overlay) var(--ease-out)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:20px;max-width:600px}
+.thumb{aspect-ratio:135/168;border-radius:10px;overflow:hidden;border:2px solid transparent;background:var(--card);transition:border-color var(--t-hover) var(--ease-out)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb:hover{border-color:var(--line-strong)}
+.thumb.on{border-color:var(--accent)}
+.info h1{font-size:56px;line-height:1.1;margin-top:16px}
+.info .price{font-size:32px;margin-top:20px}
+.info .desc{font-style:italic;font-size:20px;line-height:1.5;opacity:.8;margin-top:18px;max-width:520px}
+.rule{height:1px;background:var(--line);margin:28px 0 26px}
+.opt{margin-bottom:24px}
+.opt .label{display:block;opacity:.7;margin-bottom:14px}
+.chips{display:flex;gap:12px;flex-wrap:wrap}
+.chip{height:40px;padding:0 20px;border-radius:20px;border:1px solid var(--line-strong);font:15px var(--sans);transition:border-color var(--t-hover) var(--ease-out),color var(--t-hover) var(--ease-out)}
+.chip:hover{border-color:var(--rose)}
+.chip.on{border-color:var(--accent);color:var(--accent)}
+.qty{display:inline-flex;align-items:center;justify-content:space-between;width:140px;height:48px;border:1px solid var(--line-strong);border-radius:4px;font-family:var(--sans)}
+.qty button{width:44px;height:100%;font-size:20px;transition:color var(--t-hover) var(--ease-out)}
+.qty button:hover{color:var(--accent)}
+.qty output{font-size:18px}
+.qty.small{width:108px;height:36px}
+.qty.small button{width:34px;font-size:16px}
+.qty.small output{font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:60px;padding:0 32px;border-radius:4px;font:500 16px var(--sans);letter-spacing:.12em;transition:background var(--t-hover) var(--ease-out),color var(--t-hover) var(--ease-out),border-color var(--t-hover) var(--ease-out),opacity var(--t-hover) var(--ease-out)}
+.btn-fill{background:var(--rose);color:var(--bg)}
+.btn-fill:hover{background:var(--accent)}
+.btn-line{border:1px solid var(--rose-80)}
+.btn-line:hover{border-color:var(--accent);color:var(--accent)}
+.btn-block{display:flex;width:100%}
+.btn.mid{height:56px}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.add-btn{margin-top:32px}
+.back-link{display:inline-block;font:16px var(--sans);margin-top:24px;transition:color var(--t-hover) var(--ease-out)}
+.back-link:hover{color:var(--accent)}
+.perks{font-style:italic;font-size:16px;opacity:.7;margin-top:28px}
+.related-title{font-size:40px;margin:110px 0 40px}
+.detail-page{padding-bottom:110px}
+
+/* ---------- studio ---------- */
+.banner{border-radius:20px;overflow:hidden;aspect-ratio:3/1;background:var(--card)}
+.banner img{width:100%;height:100%;object-fit:cover}
+.studio-cols{display:grid;grid-template-columns:1.3fr 1fr;gap:80px;margin:64px 0 120px}
+.studio-cols p{font-size:22px;line-height:1.6;margin-top:18px}
+.studio-cols .visit p{font-style:italic;font-size:20px;line-height:1.8;margin-top:18px}
+.studio-cols .btn{margin-top:30px}
+
+/* ---------- checkout ---------- */
+.checkout{display:grid;grid-template-columns:640px 1fr;gap:96px;align-items:start;padding-bottom:120px}
+.co-step{font:500 14px var(--sans);letter-spacing:.2em;color:var(--accent);margin:0 0 16px}
+.co-step:not(:first-child){margin-top:32px}
+.field{display:block;margin-bottom:12px}
+.field input{width:100%;height:56px;padding:0 18px;border-radius:6px;border:1px solid rgba(221,162,139,.35);background:transparent;font:16px var(--sans);color:var(--rose);transition:border-color var(--t-hover) var(--ease-out)}
+.field input::placeholder{color:rgba(221,162,139,.55)}
+.field input:focus{outline:none;border-color:var(--accent)}
+.field.invalid input{border-color:var(--error)}
+.err{display:block;font:13px var(--sans);color:var(--error);margin-top:6px}
+.err:empty{display:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.option{display:flex;align-items:center;gap:14px;height:56px;padding:0 18px;border-radius:6px;border:1px solid rgba(221,162,139,.35);margin-bottom:12px;cursor:pointer;font:16px var(--sans);transition:border-color var(--t-hover) var(--ease-out),color var(--t-hover) var(--ease-out)}
+.option input{position:absolute;opacity:0;pointer-events:none}
+.option .dot{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--rose-60);transition:background var(--t-hover) var(--ease-out),border-color var(--t-hover) var(--ease-out)}
+.option:has(input:checked){border-color:var(--accent);color:var(--accent)}
+.option:has(input:checked) .dot{background:var(--accent);border-color:var(--accent)}
+.option:has(input:focus-visible){outline:1px solid var(--accent);outline-offset:3px}
+.check{display:flex;align-items:center;gap:12px;font:15px var(--sans);margin-top:28px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--accent)}
+.co-summary{position:sticky;top:110px;background:var(--deep);border-radius:16px;padding:32px}
+.co-items{margin:22px 0 4px}
+.co-item{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:start;margin-bottom:20px}
+.co-item .th{width:64px;height:80px;border-radius:6px;overflow:hidden;background:var(--card)}
+.co-item .th img{width:100%;height:100%;object-fit:cover}
+.co-item .nm{font-size:18px}
+.co-item .vr{font:13px var(--sans);opacity:.6;margin-top:6px}
+.co-item .pr{font-size:18px}
+.sum-row{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--sans);font-size:16px;margin:14px 0}
+.sum-row b{font:18px var(--serif)}
+.sum-row.total{font:26px var(--serif)}
+.sum-row.total b{font-size:26px}
+.co-summary .btn{margin-top:26px}
+.co-back{display:inline-block;margin-top:22px;font:15px var(--sans);transition:color var(--t-hover) var(--ease-out)}
+.co-back:hover{color:var(--accent)}
+.checkout-empty{padding:40px 0 140px;font-size:28px}
+.checkout-empty p{margin-bottom:28px;font-style:italic}
+
+/* ---------- footer (579 tall in the design) ---------- */
+.site-footer{position:relative;z-index:1;background:var(--deep)}
+.footer-inner{max-width:1440px;margin:0 auto;padding:25px clamp(20px,5.5vw,79px) 0}
+.footer-logo{display:block;text-align:center;font-size:60px;line-height:79px}
+.footer-rule{height:.5px;background:#F2D8C7;opacity:.9}
+.footer-logo + .footer-rule{margin-top:21px}
+.footer-cols{display:grid;grid-template-columns:repeat(3,1fr);padding:33px 0 0;min-height:330px}
+.footer-cols > div{padding-left:45px}
+.footer-cols > div:nth-child(2){padding-left:44px;margin-top:-9px}
+.footer-cols h3{font-size:45px;line-height:79px;margin-bottom:17px}
+.footer-cols li,.footer-cols p{font-style:italic;font-size:30px;line-height:40px}
+.footer-cols a{transition:color var(--t-hover) var(--ease-out)}
+.footer-cols a:hover{color:var(--accent)}
+.copy{text-align:center;font:24px/50px var(--sans);padding:21px 0 53px}
+
+/* ---------- overlays ---------- */
+.overlay{position:fixed;inset:0;z-index:100;visibility:hidden;pointer-events:none;transition:visibility 0s linear var(--t-overlay)}
+.overlay.open{visibility:visible;pointer-events:auto;transition-delay:0s}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:opacity var(--t-overlay) var(--ease-out)}
+.overlay.open .scrim{opacity:1}
+.close{position:absolute;width:40px;height:40px;display:grid;place-items:center;font:24px var(--sans);transition:color var(--t-hover) var(--ease-out)}
+.close:hover{color:var(--accent)}
+.drawer{position:absolute;top:0;bottom:0;background:var(--deep);overflow-y:auto;transition:transform var(--t-overlay) var(--ease-out)}
+.drawer.left{left:0;width:min(480px,100%);transform:translateX(-100%);padding:104px 48px 40px}
+.drawer.right{right:0;width:min(520px,100%);transform:translateX(100%);padding:40px 48px 40px;display:flex;flex-direction:column}
+.overlay.open .drawer{transform:none}
+.menu-logo{font-size:40px}
+.menu-links{margin-top:30px}
+.menu-links a{display:block;font-size:48px;line-height:80px;transition:color var(--t-hover) var(--ease-out),transform var(--t-hover) var(--ease-out)}
+.menu-links a:hover,.menu-links a[aria-current="page"]{color:var(--accent)}
+.menu-links a:hover{transform:translateX(6px)}
+.menu-rule{height:1px;background:var(--line);margin:28px 0 24px}
+.menu-sub button{display:block;font:20px/42px var(--sans);transition:color var(--t-hover) var(--ease-out)}
+.menu-sub button:hover{color:var(--accent)}
+.menu-contact{margin-top:72px;font-style:italic;font-size:18px;line-height:1.6;opacity:.75}
+.menu-social{margin-top:14px;font:13px var(--sans);letter-spacing:.15em;opacity:.75}
+.menu-social a:hover{color:var(--accent)}
+.sheet{position:absolute;left:0;right:0;top:0;background:var(--deep);transform:translateY(-100%);transition:transform var(--t-overlay) var(--ease-out);padding:52px 0 48px;max-height:100vh;overflow-y:auto}
+.overlay.open .sheet{transform:none}
+.sheet .close{right:0;top:-12px}
+.search-head{position:relative}
+.search-field{display:flex;align-items:center;gap:20px;border-bottom:1px solid rgba(221,162,139,.5);margin-top:34px}
+.search-field input{flex:1;min-width:0;background:transparent;border:0;font-style:italic;font-size:40px;line-height:1.6;padding:6px 0;color:var(--rose)}
+.search-field input::placeholder{color:var(--rose-60)}
+.search-field input:focus{outline:none}
+.search-field svg{flex:none;width:36px;height:36px}
+.s-label{margin:36px 0 16px;opacity:.7}
+.results{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.result{display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:center;text-align:left;transition:color var(--t-hover) var(--ease-out)}
+.result .th{width:76px;height:96px;border-radius:8px;overflow:hidden;background:var(--card)}
+.result .th img{width:100%;height:100%;object-fit:cover;transition:transform 400ms var(--ease-out)}
+.result:hover{color:var(--accent)}
+.result:hover img{transform:scale(1.08)}
+.result .nm{font-size:18px;line-height:1.3}
+.result .pr{font-style:italic;font-size:16px;opacity:.8}
+.no-results{font-style:italic;font-size:20px;opacity:.75}
+.drawer-head{display:flex;justify-content:space-between;align-items:flex-start}
+.drawer-head h2{font-size:36px;line-height:1.2}
+.drawer-head .close{position:static;margin:-2px -10px 0 0}
+.cart-count{font:15px var(--sans);opacity:.6;margin-top:8px}
+.cart-rule{height:1px;background:var(--line);margin:24px 0 28px;flex:none}
+.cart-items{flex:1}
+.cart-item{display:grid;grid-template-columns:96px 1fr;gap:20px;margin-bottom:28px}
+.cart-item .th{width:96px;height:120px;border-radius:8px;overflow:hidden;background:var(--card)}
+.cart-item .th img{width:100%;height:100%;object-fit:cover}
+.ci-top{display:flex;justify-content:space-between;gap:12px}
+.ci-name{font-size:20px;line-height:1.3}
+.ci-name a:hover{color:var(--accent)}
+.ci-price{font-size:20px;white-space:nowrap}
+.ci-var{font:14px var(--sans);opacity:.6;margin-top:8px}
+.ci-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.remove{font:13px var(--sans);opacity:.6;text-decoration:underline;text-underline-offset:3px;transition:opacity var(--t-hover) var(--ease-out),color var(--t-hover) var(--ease-out)}
+.remove:hover{opacity:1;color:var(--accent)}
+.cart-empty{font-style:italic;font-size:22px;opacity:.8;padding:8px 0 28px}
+.cart-foot{flex:none}
+.cart-foot .sum-row{font-size:18px}
+.cart-foot .sum-row b{font-size:26px}
+.cart-note{font-style:italic;font-size:16px;opacity:.65;margin-top:6px}
+.cart-foot .btn{margin-top:14px}
+.cart-foot .btn:first-of-type{margin-top:36px}
+.modal{position:absolute;left:50%;top:50%;width:min(560px,calc(100% - 40px));background:var(--deep);border:1px solid rgba(221,162,139,.2);border-radius:20px;padding:44px 40px 36px;text-align:center;opacity:0;transform:translate(-50%,-46%);transition:opacity var(--t-overlay) var(--ease-out),transform var(--t-overlay) var(--ease-out)}
+.overlay.open .modal{opacity:1;transform:translate(-50%,-50%)}
+.ring{width:72px;height:72px;margin:0 auto;border-radius:50%;border:1.5px solid var(--accent);display:grid;place-items:center;color:var(--accent)}
+.modal h2{font-size:48px;margin-top:22px}
+.modal p{font-style:italic;font-size:20px;line-height:1.5;opacity:.8;margin-top:12px}
+.modal .btn{margin-top:30px}
+.text-link{display:inline-block;margin-top:20px;font:15px var(--sans);text-decoration:underline;text-underline-offset:4px;transition:color var(--t-hover) var(--ease-out)}
+.text-link:hover{color:var(--accent)}
+.lightbox img{position:absolute;left:50%;top:50%;max-width:min(88vw,900px);max-height:86vh;border-radius:16px;transform:translate(-50%,-48%) scale(.98);opacity:0;transition:opacity var(--t-overlay) var(--ease-out),transform var(--t-overlay) var(--ease-out)}
+.lightbox.open img{opacity:1;transform:translate(-50%,-50%)}
+.lightbox .close{right:24px;top:24px}
+.lb-nav{position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;display:grid;place-items:center;font:26px var(--sans);transition:color var(--t-hover) var(--ease-out)}
+.lb-nav:hover{color:var(--accent)}
+.lb-prev{left:20px}.lb-next{right:20px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){
+  .collection-grid{grid-template-columns:repeat(3,1fr);gap:48px 32px}
+  .detail{grid-template-columns:1fr 1fr;gap:48px}
+  .checkout{grid-template-columns:1fr 380px;gap:48px}
+  .results{grid-template-columns:repeat(2,1fr)}
+  .main-nav a{font-size:20px}
+  .main-nav{gap:24px}
+  .footer-cols h3{font-size:36px}
+  .footer-cols li,.footer-cols p{font-size:24px}
+}
+@media (max-width:900px){
+  .site-header{padding:20px 0}
+  .site-header.scrolled{padding:14px 0}
+  .main-nav{display:none}
+  .header-logo{display:block}
+  .stage{height:auto}
+  .hero{padding:12px 0 56px;display:flex;flex-direction:column}
+  .hero > *{position:relative;left:auto;top:auto;transition:none}
+  .hero .glass{display:none}
+  .hero-title{font-size:clamp(54px,15vw,96px);line-height:1.2;padding:0 var(--gutter);order:1}
+  .hero-sub{font-size:clamp(22px,5.5vw,32px);line-height:1.3;padding:0 var(--gutter);order:2}
+  .hero-desc{font-size:clamp(17px,4.4vw,22px);line-height:1.5;padding:0 var(--gutter);margin-top:18px;order:3}
+  .hero-desc br,.hero-more br{display:none}
+  .hero-img{width:100%;height:auto;aspect-ratio:792/603;order:4;margin-top:12px}
+  .pearl-card{width:calc(100% - 2*var(--gutter));height:auto;aspect-ratio:3/1;margin:8px var(--gutter) 0;border-radius:24px;order:5}
+  .pearl-card .go{right:16px;top:16px}
+  .hero-more{font-size:clamp(17px,4.4vw,22px);line-height:1.5;padding:0 var(--gutter);margin-top:24px;order:6;font-style:italic}
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:8px var(--gutter) 64px}
+  .gallery > *{position:relative;left:auto !important;top:auto !important;width:auto !important;height:auto !important}
+  .gallery .glass,.g-logo,.g-title,.g-sub,.g-filters{display:none}
+  .g-mobile-head{display:block;grid-column:1 / -1;margin-bottom:10px}
+  .g-mobile-head .page-title{font-size:48px}
+  .g-mobile-head .filters{justify-content:flex-start;gap:22px;font-size:18px;margin-top:22px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .g-mobile-head .filters button{flex:none}
+  .tile{aspect-ratio:223/266;border-radius:16px !important}
+  .tile.big{grid-column:1 / -1;aspect-ratio:4/5}
+  .g-note{grid-column:1 / -1;font-size:20px;line-height:1.4;padding:10px 0}
+  .page-head{flex-direction:column;gap:22px;padding-top:24px;margin-bottom:36px}
+  .page-title{font-size:48px}
+  .filters{justify-content:flex-start;gap:22px;font-size:18px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*var(--gutter));padding-right:var(--gutter)}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{flex:none}
+  .collection-grid{grid-template-columns:repeat(2,1fr);gap:36px 16px}
+  .card .name{font-size:18px}
+  .card .price{font-size:16px}
+  .detail{grid-template-columns:1fr;gap:36px}
+  .info h1{font-size:40px}
+  .related-title{font-size:30px;margin:72px 0 28px}
+  .studio-cols{grid-template-columns:1fr;gap:40px}
+  .checkout{grid-template-columns:1fr;gap:40px}
+  .co-summary{position:static}
+  .footer-logo{font-size:44px;line-height:1.4}
+  .footer-cols{grid-template-columns:1fr;gap:28px;padding:28px 0 36px;min-height:0}
+  .footer-cols > div,.footer-cols > div:nth-child(2){padding-left:0;margin-top:0}
+  .footer-cols h3{font-size:32px;line-height:1.4;margin-bottom:6px}
+  .footer-cols li,.footer-cols p{font-size:22px;line-height:1.6}
+  .copy{font-size:15px;line-height:1.5;padding:20px 0 32px}
+  .drawer.left,.drawer.right{padding-left:28px;padding-right:28px}
+  .menu-links a{font-size:40px;line-height:68px}
+  .search-field input{font-size:26px}
+  .results{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:1ms !important;transition-duration:1ms !important}
+}
+</style>
+</head>
+<body class="intro-running">
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="triClip" clipPathUnits="objectBoundingBox"><path d="M0.6251 0.2505 L0.9009 0.8014 Q1 1 0.7758 1 L0.2242 1 Q0 1 0.0991 0.8014 L0.3749 0.2505 Q0.5 0 0.6251 0.2505 Z"/></clipPath>
+    <linearGradient id="glassEdge" x1="0" y1="0" x2="1" y2="1" gradientTransform="rotate(18 .5 .5)">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".28"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <button class="icon-btn menu-btn" data-open="menu" aria-label="Open menu">
+      <svg width="32" height="23" viewBox="0 0 32 23" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1 1.5h30M1 11.5h30M1 21.5h30"/></svg>
+    </button>
+    <nav class="main-nav" aria-label="Main">
+      <a href="#home" data-nav="home">HOME</a>
+      <a href="#gallery" data-nav="gallery">GALLERY</a>
+      <a href="#product" data-nav="product">PRODUCT</a>
+      <a href="#studio" data-nav="studio">STUDIO</a>
+    </nav>
+    <a class="header-logo" href="#home">LUMIÈRE</a>
+    <div class="header-icons">
+      <button class="icon-btn" data-open="search" aria-label="Search">
+        <svg width="25" height="24" viewBox="0 0 25 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10" r="8.5"/><path d="M17 16.5l6.5 6"/></svg>
+      </button>
+      <button class="icon-btn cart-btn" data-open="cart" aria-label="Cart">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h3.2l3.1 15.2h14.1l2.6-10.7H8"/><circle cx="11.5" cy="24.8" r="1.6"/><circle cx="21.5" cy="24.8" r="1.6"/></svg>
+        <span class="badge" hidden>0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HOME -->
+  <section class="page" data-page="home" data-title="LUMIÈRE — Luxury Jewelry">
+    <div class="stage hero intro" id="hero">
+      <h1 class="hero-title">LUMIÈRE</h1>
+      <p class="hero-sub">LUXURY JEWELRY</p>
+      <p class="hero-desc">A decorative item worn on the body or on clothing for <br>personal adornment.</p>
+      <p class="hero-more">Timeless jewelry that captures the essence <br>of elegance and celebrates the beauty of individuality.</p>
+      <img class="hero-img" data-img="hero" alt="A hand holding a crystal coupe overflowing with pearls and gold jewelry">
+      <a class="pearl-card" href="#product" aria-label="Shop the collection">
+        <img data-img="pearlStrip" alt="">
+        <svg class="go" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="15" r="13"/><path d="M9.5 15h11M16 10.5l4.5 4.5-4.5 4.5"/></svg>
+        <span class="tip">SHOP THE COLLECTION</span>
+      </a>
+      <div class="glass tri-1" aria-hidden="true"><svg viewBox="0 0 1 1" preserveAspectRatio="none"><path d="M0.6251 0.2505 L0.9009 0.8014 Q1 1 0.7758 1 L0.2242 1 Q0 1 0.0991 0.8014 L0.3749 0.2505 Q0.5 0 0.6251 0.2505 Z"/></svg></div>
+      <div class="glass tri-2" aria-hidden="true"><svg viewBox="0 0 1 1" preserveAspectRatio="none"><path d="M0.6251 0.2505 L0.9009 0.8014 Q1 1 0.7758 1 L0.2242 1 Q0 1 0.0991 0.8014 L0.3749 0.2505 Q0.5 0 0.6251 0.2505 Z"/></svg></div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="page" data-page="gallery" data-title="Gallery — LUMIÈRE">
+    <div class="stage gallery" id="gallery">
+      <div class="g-mobile-head">
+        <p class="eyebrow-logo">LUMIÈRE</p>
+        <h1 class="page-title">GALLERY</h1>
+        <p class="page-sub">Compositions, jewelry and the art of detail</p>
+        <div class="filters" data-filter="gallery"></div>
+      </div>
+      <p class="g-logo">LUMIÈRE</p>
+      <h1 class="g-title">GALLERY</h1>
+      <p class="g-sub">Compositions, jewelry and the art <br>of detail</p>
+      <div class="g-filters" data-filter="gallery" data-abs></div>
+    </div>
+  </section>
+
+  <!-- PRODUCT LISTING -->
+  <section class="page" data-page="product" data-title="Product — LUMIÈRE">
+    <div class="wrap collection">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow-logo">LUMIÈRE</p>
+          <h1 class="page-title">PRODUCT</h1>
+          <p class="page-sub">Handcrafted pieces, made to be worn and remembered.</p>
+        </div>
+        <div class="filters" data-filter="product"></div>
+      </div>
+      <div class="collection-grid" id="collectionGrid"></div>
+      <p class="count" id="collectionCount"></p>
+    </div>
+  </section>
+
+  <!-- PRODUCT DETAIL -->
+  <section class="page" data-page="detail" data-title="LUMIÈRE">
+    <div class="wrap detail-page" id="detailRoot"></div>
+  </section>
+
+  <!-- STUDIO -->
+  <section class="page" data-page="studio" data-title="Studio — LUMIÈRE">
+    <div class="wrap">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow-logo">LUMIÈRE</p>
+          <h1 class="page-title">STUDIO</h1>
+          <p class="page-sub">Where every piece begins.</p>
+        </div>
+      </div>
+      <div class="banner"><img data-img="pearlStrip" alt="Pearl and gold necklace resting on deep red satin"></div>
+      <div class="studio-cols">
+        <div>
+          <p class="label accent">Our atelier</p>
+          <p>LUMIÈRE is a small jewelry studio in Chișinău. We photograph our pieces the way we design them: as compositions, with light, fruit, candles and a little drama.</p>
+          <p>Every necklace, ring and pair of earrings is finished by hand in small batches, so each piece carries a trace of the hands that made it.</p>
+        </div>
+        <div class="visit">
+          <p class="label accent">Visit us</p>
+          <p>Chișinău, Moldova — by appointment<br>Monday to Saturday, 11:00–19:00<br><a href="mailto:lumiere@gmail.com">lumiere@gmail.com</a><br>+373 xx xxx xxx</p>
+          <a class="btn btn-line mid" href="mailto:lumiere@gmail.com?subject=Studio%20visit">BOOK A VISIT</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKOUT -->
+  <section class="page" data-page="checkout" data-title="Checkout — LUMIÈRE">
+    <div class="wrap">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow-logo">LUMIÈRE</p>
+          <h1 class="page-title">CHECKOUT</h1>
+          <p class="page-sub">Secure checkout. It only takes a minute.</p>
+        </div>
+      </div>
+      <div class="checkout-empty" id="checkoutEmpty" hidden>
+        <p>Your cart is empty.</p>
+        <a class="btn btn-fill mid" href="#product">SHOP THE COLLECTION</a>
+      </div>
+      <form class="checkout" id="checkoutForm" novalidate>
+        <div class="co-form">
+          <h2 class="co-step">1&nbsp;&nbsp;&nbsp;CONTACT</h2>
+          <label class="field"><span class="sr">E-mail</span><input name="email" type="email" placeholder="E-mail" autocomplete="email"><small class="err"></small></label>
+          <h2 class="co-step">2&nbsp;&nbsp;&nbsp;DELIVERY</h2>
+          <label class="field"><span class="sr">Full name</span><input name="name" placeholder="Full name" autocomplete="name"><small class="err"></small></label>
+          <label class="field"><span class="sr">Phone</span><input name="phone" type="tel" placeholder="Phone" autocomplete="tel"><small class="err"></small></label>
+          <label class="field"><span class="sr">Address</span><input name="address" placeholder="Address" autocomplete="street-address"><small class="err"></small></label>
+          <div class="row2">
+            <label class="field"><span class="sr">City</span><input name="city" placeholder="City" autocomplete="address-level2"><small class="err"></small></label>
+            <label class="field"><span class="sr">Postal code</span><input name="postal" placeholder="Postal code" autocomplete="postal-code"><small class="err"></small></label>
+          </div>
+          <h2 class="co-step">3&nbsp;&nbsp;&nbsp;PAYMENT</h2>
+          <label class="option"><input type="radio" name="pay" value="card" checked><span class="dot"></span>Card</label>
+          <label class="option"><input type="radio" name="pay" value="cash"><span class="dot"></span>Cash on delivery</label>
+          <div class="card-fields" id="cardFields">
+            <label class="field"><span class="sr">Card number</span><input name="cardnum" inputmode="numeric" placeholder="Card number" autocomplete="cc-number"><small class="err"></small></label>
+            <div class="row2">
+              <label class="field"><span class="sr">Expiry</span><input name="expiry" placeholder="MM / YY" autocomplete="cc-exp"><small class="err"></small></label>
+              <label class="field"><span class="sr">CVC</span><input name="cvc" inputmode="numeric" placeholder="CVC" autocomplete="cc-csc"><small class="err"></small></label>
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" name="terms"> I agree to the terms and conditions</label>
+          <small class="err" id="termsErr"></small>
+        </div>
+        <aside class="co-summary" aria-label="Order summary">
+          <p class="label accent">Order summary</p>
+          <div class="co-items" id="coItems"></div>
+          <div class="rule" style="margin:8px 0 6px"></div>
+          <div class="sum-row"><span>Subtotal</span><b id="coSubtotal">€0</b></div>
+          <div class="sum-row"><span>Shipping</span><b>Free</b></div>
+          <div class="rule" style="margin:10px 0 6px"></div>
+          <div class="sum-row total"><span>Total</span><b id="coTotal">€0</b></div>
+          <button class="btn btn-fill btn-block mid" type="submit">PLACE ORDER</button>
+          <button class="co-back" type="button" data-open="cart">←&nbsp;&nbsp;&nbsp;Back to cart</button>
+        </aside>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="siteFooter">
+  <div class="footer-inner">
+    <a class="footer-logo" href="#home">LUMIÈRE</a>
+    <div class="footer-rule"></div>
+    <div class="footer-cols">
+      <div>
+        <h3>EXPLORE</h3>
+        <ul><li><a href="#home">Home</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#product">Product</a></li><li><a href="#studio">Studio</a></li></ul>
+      </div>
+      <div>
+        <h3>CONTACT</h3>
+        <p><a href="mailto:lumiere@gmail.com">lumiere@gmail.com</a><br>Chișinău, Moldova<br>+373 xx xxx xxx</p>
+      </div>
+      <div>
+        <h3>FOLLOW US</h3>
+        <ul><li><a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a></li><li><a href="mailto:lumiere@gmail.com">Email</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-rule"></div>
+    <p class="copy">© 2026 LUMIÈRE. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- MENU -->
+<div class="overlay" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="scrim" data-close></div>
+  <div class="drawer left">
+    <button class="close" style="left:40px;top:36px" data-close aria-label="Close menu">✕</button>
+    <p class="menu-logo">LUMIÈRE</p>
+    <nav class="menu-links" aria-label="Menu">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#gallery" data-nav="gallery">Gallery</a>
+      <a href="#product" data-nav="product">Product</a>
+      <a href="#studio" data-nav="studio">Studio</a>
+    </nav>
+    <div class="menu-rule"></div>
+    <div class="menu-sub">
+      <button data-open="search">Search</button>
+      <button data-open="cart">Cart (<span class="cart-n">0</span>)</button>
+    </div>
+    <p class="menu-contact">lumiere@gmail.com<br>Chișinău, Moldova</p>
+    <p class="menu-social"><a href="https://www.instagram.com" target="_blank" rel="noopener">INSTAGRAM</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://www.facebook.com" target="_blank" rel="noopener">FACEBOOK</a></p>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="overlay" id="search" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="scrim" data-close></div>
+  <div class="sheet">
+    <div class="wrap search-head">
+      <p class="label accent">Search</p>
+      <button class="close" data-close aria-label="Close search">✕</button>
+      <form class="search-field" id="searchForm" role="search">
+        <label class="sr" for="searchInput">Search the collection</label>
+        <input id="searchInput" type="search" placeholder="Search necklaces, rings, earrings…" autocomplete="off">
+        <svg viewBox="0 0 25 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10" r="8.5"/><path d="M17 16.5l6.5 6"/></svg>
+      </form>
+      <p class="label s-label">Popular searches</p>
+      <div class="chips" id="popular"></div>
+      <p class="label s-label" id="resultsLabel">Trending now</p>
+      <div class="results" id="results"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CART -->
+<div class="overlay" id="cart" role="dialog" aria-modal="true" aria-label="Cart">
+  <div class="scrim" data-close></div>
+  <div class="drawer right">
+    <div class="drawer-head">
+      <div><h2>YOUR CART</h2><p class="cart-count" id="cartCount">0 items</p></div>
+      <button class="close" data-close aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-rule"></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-foot">
+      <div class="cart-rule" style="margin:0 0 22px"></div>
+      <div class="sum-row"><span>Subtotal</span><b id="cartSubtotal">€0</b></div>
+      <p class="cart-note">Shipping and taxes are calculated at checkout.</p>
+      <a class="btn btn-fill btn-block mid" href="#checkout" id="toCheckout">CHECKOUT</a>
+      <button class="btn btn-line btn-block mid" data-close>CONTINUE SHOPPING</button>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER CONFIRMED -->
+<div class="overlay" id="confirmed" role="dialog" aria-modal="true" aria-label="Order confirmed">
+  <div class="scrim"></div>
+  <div class="modal">
+    <div class="ring"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15.5l5.2 5L23 9.5"/></svg></div>
+    <h2>Thank you!</h2>
+    <p>Your order <span id="orderNo">#LM-2047</span> is confirmed.<br>We will e-mail you as soon as it ships.</p>
+    <a class="btn btn-fill btn-block mid" href="#home">BACK TO HOME</a>
+    <a class="text-link" href="#product">Continue shopping</a>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="overlay lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo">
+  <div class="scrim" data-close style="background:rgba(10,2,2,.88)"></div>
+  <img id="lbImg" alt="">
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo">←</button>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Next photo">→</button>
+  <button class="close" data-close aria-label="Close photo">✕</button>
+</div>
+
+<script>
+const IMG = {"hero":"img/hero.png","pearlStrip":"img/pearlStrip.jpg","pearlGloves":"img/pearlGloves.jpg","pomegranate":"img/pomegranate.jpg","candles":"img/candles.jpg","rings":"img/rings.jpg","table":"img/table.jpg","matches":"img/matches.jpg","cards":"img/cards.jpg","pearlRope":"img/pearlRope.jpg","newA":"img/newA.jpg","newB":"img/newB.jpg"};
+
+/* ---------- data ---------- */
+const PRODUCTS = [
+  { slug:'pearl-cascade-necklace', name:'Pearl Cascade Necklace', price:1250, cat:'Necklaces', img:'pearlGloves', views:['pearlGloves','pearlRope','pearlStrip','candles'], desc:'Hand-knotted freshwater pearls that fall in a soft cascade, finished with an 18k gold clasp. Made to be layered or worn alone.' },
+  { slug:'pomegranate-pendant', name:'Pomegranate Pendant', price:890, cat:'Necklaces', img:'pomegranate', views:['pomegranate','table','pearlRope','rings'], desc:'Two hand-chased gold pendants with garnet accents on a fine trace chain. A small still life you can wear.' },
+  { slug:'caged-pearl-earrings', name:'Caged Pearl Earrings', price:690, cat:'Earrings', img:'newA', views:['newA','cards','pearlGloves','candles'], desc:'Baroque pearls held in a fine gold cage set with tiny diamonds, hung from a pavé hoop. They move with you.' },
+  { slug:'marble-pearl-bracelet', name:'Marble Pearl Bracelet', price:780, cat:'Bracelets', img:'newB', views:['newB','candles','pomegranate','pearlStrip'], desc:'A strand of round pearls worn with a gold link bracelet set with rose quartz. Sold as a pair, made to be stacked.' },
+  { slug:'triple-pearl-bracelet', name:'Triple Pearl Bracelet', price:640, cat:'Bracelets', img:'candles', views:['candles','pearlStrip','pearlGloves','pearlRope'], desc:'Three strands of baroque pearls held by a slim sterling clasp. Light enough for every day, soft enough for evening.' },
+  { slug:'baroque-cocktail-rings', name:'Baroque Cocktail Rings', price:1180, cat:'Rings', img:'rings', views:['rings','matches','cards','table'], desc:'Sculpted statement rings set with irregular pearls and champagne stones. Each one is cast by hand, so no two are alike.' },
+  { slug:'golden-stack-rings', name:'Golden Stack Rings', price:720, cat:'Rings', img:'matches', views:['matches','rings','cards','pomegranate'], desc:'A set of five slim bands in yellow gold and pavé. Wear them together or split them across both hands.' },
+  { slug:'pearl-drop-earrings', name:'Pearl Drop Earrings', price:560, cat:'Earrings', img:'cards', views:['cards','pearlGloves','candles','pearlStrip'], desc:'A single pearl falls from a gold leaf hook. Quiet on their own, striking with your hair up.' },
+  { slug:'midnight-pearl-rope', name:'Midnight Pearl Rope', price:1490, cat:'Necklaces', img:'pearlRope', views:['pearlRope','table','candles','pearlGloves'], desc:'A long rope of graduated pearls that doubles as a choker or falls long. Finished with a hidden box clasp.' },
+  { slug:'velvet-gold-chain', name:'Velvet Gold Chain', price:830, cat:'Necklaces', img:'table', views:['table','pomegranate','rings','pearlRope'], desc:'A fluid curb chain in 18k gold vermeil with a soft, velvety polish. Made to catch candlelight.' },
+];
+const OPTIONS = {
+  Necklaces: [['Material',['Gold 18k','Silver 925'],0],['Length',['40 cm','45 cm','50 cm'],1]],
+  Bracelets: [['Material',['Gold 18k','Silver 925'],0],['Size',['S','M','L'],1]],
+  Rings:     [['Material',['Gold 18k','Silver 925'],0],['Size',['5','6','7','8'],1]],
+  Earrings:  [['Material',['Gold 18k','Silver 925'],0],['Closure',['Hook','Clip-on'],0]],
+};
+/* Gallery collage — positions, sizes and hover crops copied from the Figma frame "Desktop - 3" */
+const GALLERY = [
+  { id:'A', img:'pearlRope', x:58, y:216, w:373, h:443, r:34, big:true, bs:'104.40% 116.95%', bp:'0.00% 68.12%', hbs:'150.74% 168.86%', hbp:'83.16% 99.83%', tags:['compositions'], alt:'Pearl ropes with pomegranates and red candles' },
+  { id:'B', img:'pomegranate', x:453, y:97, w:223, h:266, r:20, bs:'104.40% 116.95%', bp:'0.00% 68.12%', hbs:'133.90% 149.99%', hbp:'38.70% 55.24%', tags:['jewelry','compositions'], alt:'Gold pendants on a split pomegranate' },
+  { id:'C', img:'pearlGloves', x:694, y:96, w:223, h:266, r:20, bs:'104.40% 116.95%', bp:'0.00% 68.12%', hbs:'133.90% 149.99%', hbp:'38.70% 55.24%', tags:['editorial'], alt:'Red gloves holding a raspberry cupcake and pearls' },
+  { id:'D', img:'table', x:938, y:99, w:223, h:266, r:20, bs:'104.40% 116.95%', bp:'0.00% 68.12%', hbs:'171.73% 192.38%', hbp:'25.23% 64.72%', tags:['compositions'], alt:'Gold chains on a table with pomegranates and wine' },
+  { id:'E', img:'pearlRope', x:1180, y:96, w:223, h:266, r:20, bs:'104.40% 116.95%', bp:'0.00% 68.12%', hbs:'150.74% 168.86%', hbp:'83.16% 99.83%', tags:['compositions','details'], alt:'Pearls and candles, detail' },
+  { id:'F', img:'candles', x:456, y:385, w:216, h:279, r:20, bs:'103.34% 100.00%', bp:'1.24% 0.00%', hbs:'171.00% 165.48%', hbp:'47.71% 49.53%', tags:['details','compositions'], alt:'Pearl bracelets wrapped around lit candles', noStroke:true },
+  { id:'G', img:'rings', x:693, y:391, w:223, h:266, r:20, bs:'104.40% 116.95%', bp:'0.00% 68.12%', hbs:'133.90% 149.99%', hbp:'12.68% 20.37%', tags:['editorial','jewelry'], alt:'Hands with cocktail rings above a croissant' },
+  { note:'A dialogue between light and form.', x:944, y:399, w:270 },
+  { id:'H', img:'matches', x:74, y:692, w:223, h:266, r:20, bs:'104.40% 116.95%', bp:'0.00% 68.12%', hbs:'156.49% 175.32%', hbp:'50.06% 58.40%', tags:['details','jewelry'], alt:'Stacked gold rings around red matches' },
+  { id:'I', img:'cards', x:318, y:695, w:223, h:266, r:20, bs:'104.40% 116.95%', bp:'0.00% 68.12%', hbs:'156.49% 175.32%', hbp:'50.75% 50.00%', tags:['jewelry','compositions'], alt:'Pearl earrings on playing cards' },
+  { note:'Beauty in the unexpected, where every detail reveals a hidden story.', x:590, y:910, w:354 },
+  { id:'J', img:'newA', x:938, y:686, w:223, h:266, r:20, bs:'104.40% 116.95%', bp:'0.00% 68.12%', hbs:'156.49% 175.32%', hbp:'50.06% 58.40%', tags:['jewelry','details'], alt:'Caged pearl earrings hanging from a knotted rope' },
+  { id:'K', img:'newB', x:1180, y:686, w:223, h:266, r:20, bs:'104.40% 116.95%', bp:'0.00% 68.12%', hbs:'156.49% 175.32%', hbp:'25.48% 37.01%', tags:['editorial','jewelry'], alt:'Pearl and gold bracelets on a hand holding a pomegranate' },
+];
+const GLASS_GALLERY = [[489,67,134],[791.7,657.2,132],[1463,711.4,151],[527.1,1117.9,150]];
+const GALLERY_FILTERS = [['all','All',736],['jewelry','Jewelry',843],['compositions','Compositions',967],['editorial','Editorial',1155],['details','Details',1309]];
+const PRODUCT_FILTERS = ['All','Necklaces','Rings','Earrings','Bracelets'];
+const POPULAR = ['Pearl necklace','Gold rings','Pearl earrings','Bracelets','Gift ideas'];
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const money = n => '€' + n.toLocaleString('en-US');
+const bySlug = s => PRODUCTS.find(p => p.slug === s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const u = v => `calc(${v} * var(--u))`;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TRI = '<svg viewBox="0 0 1 1" preserveAspectRatio="none"><path d="M0.6251 0.2505 L0.9009 0.8014 Q1 1 0.7758 1 L0.2242 1 Q0 1 0.0991 0.8014 L0.3749 0.2505 Q0.5 0 0.6251 0.2505 Z"/></svg>';
+
+$$('[data-img]').forEach(el => { el.src = IMG[el.dataset.img]; });
+
+/* ---------- storage-safe cart ---------- */
+const store = {
+  get(){ try { return JSON.parse(localStorage.getItem('lumiere-cart') || '[]'); } catch (e) { return []; } },
+  set(v){ try { localStorage.setItem('lumiere-cart', JSON.stringify(v)); } catch (e) {} }
+};
+let cart = store.get().filter(i => bySlug(i.slug));
+
+/* ---------- gallery collage ---------- */
+const gal = $('#gallery');
+GALLERY.forEach((g, i) => {
+  if (g.note) { gal.insertAdjacentHTML('beforeend', `<p class="g-note" style="left:${u(g.x)};top:${u(g.y)};width:${u(g.w)}">${esc(g.note)}</p>`); return; }
+  gal.insertAdjacentHTML('beforeend', `<button class="tile${g.big ? ' big' : ''}" data-i="${i}" data-tags="${g.tags.join(' ')}" aria-label="Open photo: ${esc(g.alt)}"
+    style="left:${u(g.x)};top:${u(g.y)};width:${u(g.w)};height:${u(g.h)};border-radius:${u(g.r)};${g.noStroke ? 'border:0;' : ''}--bs:${g.bs};--bp:${g.bp};--hbs:${g.hbs};--hbp:${g.hbp}">
+    <span class="ph" style="background-image:url(${IMG[g.img]})"></span></button>`);
+});
+GLASS_GALLERY.forEach(([x, y, r]) => gal.insertAdjacentHTML('beforeend', `<div class="glass" aria-hidden="true" style="left:${u(x)};top:${u(y)};transform:rotate(${r}deg)">${TRI}</div>`));
+let lbIndex = 0;
+const tiles = () => $$('#gallery .tile');
+function openLightbox(i){ lbIndex = i; const g = GALLERY[i]; const im = $('#lbImg'); im.src = IMG[g.img]; im.alt = g.alt; openOverlay('lightbox'); }
+function stepLightbox(d){
+  const visible = tiles().filter(t => !t.classList.contains('dim')).map(t => +t.dataset.i);
+  const k = visible.indexOf(lbIndex); const next = visible[(k + d + visible.length) % visible.length];
+  const im = $('#lbImg'); im.style.opacity = 0;
+  setTimeout(() => { lbIndex = next; im.src = IMG[GALLERY[next].img]; im.alt = GALLERY[next].alt; im.style.opacity = ''; }, 150);
+}
+gal.addEventListener('click', e => { const t = e.target.closest('.tile'); if (t) openLightbox(+t.dataset.i); });
+$('#lbPrev').addEventListener('click', () => stepLightbox(-1));
+$('#lbNext').addEventListener('click', () => stepLightbox(1));
+
+/* ---------- product cards + filters ---------- */
+function cardHTML(p){
+  return `<a class="card" href="#piece-${p.slug}" data-cat="${p.cat}">
+    <div class="media"><img src="${IMG[p.img]}" alt="${esc(p.name)}" loading="lazy"></div>
+    <p class="name">${esc(p.name)}</p>
+    <div class="meta"><span class="price">${money(p.price)}</span><span class="arrow" aria-hidden="true">→</span></div>
+  </a>`;
+}
+$('#collectionGrid').innerHTML = PRODUCTS.map(cardHTML).join('');
+function setupFilters(){
+  const pbox = $('[data-filter="product"]');
+  pbox.innerHTML = PRODUCT_FILTERS.map((f, i) => `<button type="button" class="${i ? '' : 'on'}" data-v="${f}">${f}</button>`).join('');
+  const countText = n => `Showing ${n} of ${PRODUCTS.length} pieces`;
+  $('#collectionCount').textContent = countText(PRODUCTS.length);
+  pbox.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    $$('button', pbox).forEach(x => x.classList.toggle('on', x === b));
+    let n = 0;
+    $$('#collectionGrid .card').forEach(c => { const show = b.dataset.v === 'All' || c.dataset.cat === b.dataset.v; c.hidden = !show; if (show) n++; });
+    $('#collectionCount').textContent = countText(n);
+  });
+  $$('[data-filter="gallery"]').forEach(box => {
+    box.innerHTML = GALLERY_FILTERS.map(([v, l, x], i) => `<button type="button" class="${i ? '' : 'on'}" data-v="${v}"${box.dataset.abs !== undefined ? ` style="left:${u(x)}"` : ''}>${l}</button>`).join('');
+    box.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      $$('[data-filter="gallery"] button').forEach(x => x.classList.toggle('on', x.dataset.v === b.dataset.v));
+      tiles().forEach(t => t.classList.toggle('dim', b.dataset.v !== 'all' && !t.dataset.tags.split(' ').includes(b.dataset.v)));
+    });
+  });
+}
+
+/* ---------- product detail ---------- */
+function renderDetail(p){
+  const opts = OPTIONS[p.cat];
+  const related = PRODUCTS.filter(x => x.slug !== p.slug).sort((a, b) => (b.cat === p.cat) - (a.cat === p.cat)).slice(0, 4);
+  $('#detailRoot').innerHTML = `
+    <p class="crumbs"><a href="#product">Product</a>&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;${p.cat}&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;${esc(p.name)}</p>
+    <div class="detail">
+      <div>
+        <div class="main-img"><img id="mainImg" src="${IMG[p.views[0]]}" alt="${esc(p.name)}"></div>
+        <div class="thumbs">${p.views.map((v, i) => `<button class="thumb${i ? '' : ' on'}" data-v="${v}" aria-label="View ${i + 1}"><img src="${IMG[v]}" alt=""></button>`).join('')}</div>
+      </div>
+      <div class="info">
+        <p class="label accent">${p.cat.replace(/s$/, '').toUpperCase()}</p>
+        <h1>${esc(p.name)}</h1>
+        <p class="price">${money(p.price)}</p>
+        <p class="desc">${esc(p.desc)}</p>
+        <div class="rule"></div>
+        ${opts.map(([label, vals, def]) => `<div class="opt" data-opt="${label}"><span class="label">${label}</span><div class="chips">${vals.map((v, i) => `<button type="button" class="chip${i === def ? ' on' : ''}" data-v="${v}">${v}</button>`).join('')}</div></div>`).join('')}
+        <div class="opt"><span class="label">Quantity</span>
+          <div class="qty" id="qty"><button type="button" data-d="-1" aria-label="Less">−</button><output>1</output><button type="button" data-d="1" aria-label="More">+</button></div>
+        </div>
+        <button class="btn btn-fill btn-block add-btn" id="addBtn">ADD TO CART</button>
+        <a class="back-link" href="#product">←&nbsp;&nbsp;&nbsp;Back to products</a>
+        <p class="perks">Free delivery in Chișinău&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;Gift box included&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;2-year warranty</p>
+      </div>
+    </div>
+    <h2 class="related-title">YOU MAY ALSO LIKE</h2>
+    <div class="collection-grid">${related.map(cardHTML).join('')}</div>`;
+  const root = $('#detailRoot');
+  $$('.thumb', root).forEach(t => t.addEventListener('click', () => {
+    $$('.thumb', root).forEach(x => x.classList.toggle('on', x === t));
+    const m = $('#mainImg'); m.src = IMG[t.dataset.v]; m.style.animation = 'none'; m.offsetWidth; m.style.animation = '';
+  }));
+  $$('.opt[data-opt] .chips', root).forEach(box => box.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    $$('.chip', box).forEach(x => x.classList.toggle('on', x === b));
+  }));
+  $('#qty').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const o = $('#qty output'); o.textContent = Math.max(1, Math.min(9, +o.textContent + +b.dataset.d));
+  });
+  $('#addBtn').addEventListener('click', () => {
+    const chosen = {};
+    $$('.opt[data-opt]', root).forEach(o => { chosen[o.dataset.opt] = $('.chip.on', o).dataset.v; });
+    addToCart(p.slug, chosen, +$('#qty output').textContent);
+  });
+}
+
+/* ---------- cart ---------- */
+const variantText = o => Object.values(o).join('  ·  ');
+function addToCart(slug, opts, qty){
+  const key = slug + JSON.stringify(opts);
+  const hit = cart.find(i => i.slug + JSON.stringify(i.opts) === key);
+  if (hit) hit.qty = Math.min(9, hit.qty + qty); else cart.push({ slug, opts, qty });
+  saveCart(); openOverlay('cart');
+  const b = $('.badge'); b.classList.add('bump'); setTimeout(() => b.classList.remove('bump'), 220);
+}
+function saveCart(){ store.set(cart); renderCart(); }
+function cartTotal(){ return cart.reduce((s, i) => s + bySlug(i.slug).price * i.qty, 0); }
+function renderCart(){
+  const n = cart.reduce((s, i) => s + i.qty, 0);
+  const badge = $('.badge'); badge.textContent = n; badge.hidden = !n;
+  $$('.cart-n').forEach(x => x.textContent = n);
+  $('#cartCount').textContent = n === 1 ? '1 item' : n + ' items';
+  $('#cartSubtotal').textContent = money(cartTotal());
+  $('#toCheckout').toggleAttribute('disabled', !n);
+  $('#cartItems').innerHTML = n ? cart.map((i, k) => { const p = bySlug(i.slug); return `
+    <div class="cart-item">
+      <a class="th" href="#piece-${p.slug}"><img src="${IMG[p.img]}" alt="${esc(p.name)}"></a>
+      <div>
+        <div class="ci-top"><p class="ci-name"><a href="#piece-${p.slug}">${esc(p.name)}</a></p><p class="ci-price">${money(p.price * i.qty)}</p></div>
+        <p class="ci-var">${esc(variantText(i.opts))}</p>
+        <div class="ci-bottom">
+          <div class="qty small" data-k="${k}"><button type="button" data-d="-1" aria-label="Less">−</button><output>${i.qty}</output><button type="button" data-d="1" aria-label="More">+</button></div>
+          <button class="remove" data-rm="${k}">Remove</button>
+        </div>
+      </div>
+    </div>`; }).join('') : `<p class="cart-empty">Your cart is empty.</p><a class="btn btn-line btn-block mid" href="#product">SHOP THE COLLECTION</a>`;
+  if ($('.page.active[data-page="checkout"]')) renderCheckout();
+}
+$('#cartItems').addEventListener('click', e => {
+  const rm = e.target.closest('[data-rm]');
+  if (rm) { cart.splice(+rm.dataset.rm, 1); saveCart(); return; }
+  const b = e.target.closest('.qty button');
+  if (b) { const i = cart[+b.closest('.qty').dataset.k]; i.qty = Math.max(1, Math.min(9, i.qty + +b.dataset.d)); saveCart(); }
+});
+
+/* ---------- search ---------- */
+$('#popular').innerHTML = POPULAR.map(p => `<button type="button" class="chip">${p}</button>`).join('');
+function matches(p, q){
+  const words = q.toLowerCase().replace(/ideas?|gift/g, '').split(/\s+/).filter(Boolean);
+  const hay = (p.name + ' ' + p.cat + ' ' + p.desc).toLowerCase();
+  return words.every(w => hay.includes(w.replace(/s$/, '')));
+}
+function renderResults(){
+  const q = $('#searchInput').value.trim();
+  const list = q ? PRODUCTS.filter(p => matches(p, q)) : [PRODUCTS[0], PRODUCTS[2], PRODUCTS[3], PRODUCTS[5]];
+  $('#resultsLabel').textContent = q ? (list.length ? `Results (${list.length})` : 'Results') : 'Trending now';
+  $('#results').innerHTML = list.length ? list.map(p => `<a class="result" href="#piece-${p.slug}"><span class="th"><img src="${IMG[p.img]}" alt=""></span><span><span class="nm">${esc(p.name)}</span><br><span class="pr">${money(p.price)}</span></span></a>`).join('')
+    : `<p class="no-results">No pieces match “${esc(q)}”. Try “pearl” or “ring”.</p>`;
+}
+$('#searchInput').addEventListener('input', renderResults);
+$('#popular').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; $('#searchInput').value = b.textContent; renderResults(); $('#searchInput').focus(); });
+$('#searchForm').addEventListener('submit', e => { e.preventDefault(); const first = $('#results .result'); if (first) location.hash = first.getAttribute('href'); });
+renderResults();
+
+/* ---------- checkout ---------- */
+function renderCheckout(){
+  const empty = !cart.length;
+  $('#checkoutEmpty').hidden = !empty; $('#checkoutForm').hidden = empty;
+  $('#coItems').innerHTML = cart.map(i => { const p = bySlug(i.slug); return `<div class="co-item"><div class="th"><img src="${IMG[p.img]}" alt=""></div><div><p class="nm">${esc(p.name)}</p><p class="vr">${esc(variantText(i.opts))}   ·   ×${i.qty}</p></div><p class="pr">${money(p.price * i.qty)}</p></div>`; }).join('');
+  $('#coSubtotal').textContent = $('#coTotal').textContent = money(cartTotal());
+}
+const form = $('#checkoutForm');
+form.addEventListener('change', e => { if (e.target.name === 'pay') $('#cardFields').hidden = e.target.value !== 'card'; });
+form.addEventListener('input', e => { const f = e.target.closest('.field'); if (f) { f.classList.remove('invalid'); $('.err', f).textContent = ''; } if (e.target.name === 'terms') $('#termsErr').textContent = ''; });
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const v = n => (form.elements[n].value || '').trim();
+  const rules = {
+    email: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')), 'Enter a valid e-mail address.'],
+    name: [v('name').length > 1, 'Enter your full name.'],
+    phone: [v('phone').replace(/\D/g, '').length >= 6, 'Enter a phone number.'],
+    address: [v('address').length > 3, 'Enter your street and number.'],
+    city: [v('city').length > 1, 'Enter a city.'],
+    postal: [v('postal').length > 2, 'Enter a postal code.'],
+  };
+  if (form.elements.pay.value === 'card') Object.assign(rules, {
+    cardnum: [/^\d{12,19}$/.test(v('cardnum').replace(/\s/g, '')), 'Enter the 12–19 digits on your card.'],
+    expiry: [/^(0[1-9]|1[0-2])\s*\/\s*\d{2}$/.test(v('expiry')), 'Use the format MM / YY.'],
+    cvc: [/^\d{3,4}$/.test(v('cvc')), 'Enter the 3 or 4 digit code.'],
+  });
+  let first = null;
+  for (const [name, [ok, msg]] of Object.entries(rules)) {
+    const f = form.elements[name].closest('.field');
+    f.classList.toggle('invalid', !ok); $('.err', f).textContent = ok ? '' : msg;
+    if (!ok && !first) first = form.elements[name];
+  }
+  const terms = form.elements.terms.checked;
+  $('#termsErr').textContent = terms ? '' : 'Please accept the terms to continue.';
+  if (!terms && !first) first = form.elements.terms;
+  if (first) { first.focus(); return; }
+  $('#orderNo').textContent = '#LM-' + (2000 + Math.floor(Math.random() * 7999));
+  cart = []; saveCart(); form.reset(); $('#cardFields').hidden = false;
+  openOverlay('confirmed');
+});
+
+/* ---------- overlays ---------- */
+let lastFocus = null;
+function openOverlay(id){
+  $$('.overlay.open').forEach(o => { if (o.id !== id) o.classList.remove('open'); });
+  const o = $('#' + id); lastFocus = lastFocus || document.activeElement;
+  o.classList.add('open'); document.documentElement.classList.add('locked');
+  setTimeout(() => { const f = id === 'search' ? $('#searchInput') : $('.close, a, button', o); if (f) f.focus({ preventScroll:true }); }, 60);
+}
+function closeAll(){
+  const any = $$('.overlay.open'); any.forEach(o => o.classList.remove('open'));
+  document.documentElement.classList.remove('locked');
+  if (any.length && lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll:true });
+  lastFocus = null;
+}
+document.addEventListener('click', e => {
+  const op = e.target.closest('[data-open]'); if (op) { e.preventDefault(); openOverlay(op.dataset.open); return; }
+  if (e.target.closest('[data-close]')) { closeAll(); return; }
+  const a = e.target.closest('a[href^="#"]');
+  if (a && a.getAttribute('href') === location.hash) closeAll();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$('#confirmed.open')) closeAll();
+  if ($('#lightbox.open') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) stepLightbox(e.key === 'ArrowRight' ? 1 : -1);
+});
+
+/* ---------- intro: home 2 → home 1, Smart animate 3 s linear ---------- */
+const hero = $('#hero');
+const canAnimate = () => !reduced && innerWidth > 900;
+function playIntro(first){
+  const html = document.documentElement;
+  html.classList.add('no-anim');
+  hero.classList.add('intro');
+  if (first) document.body.classList.add('intro-running');
+  hero.offsetWidth;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    html.classList.remove('no-anim');
+    setTimeout(() => { hero.classList.remove('intro'); document.body.classList.remove('intro-running'); }, first ? 150 : 40);
+  }));
+}
+
+/* ---------- router ---------- */
+let current = null;
+function parse(){
+  const h = location.hash.replace(/^#/, '');
+  if (h.startsWith('piece-')) { const slug = h.slice(6); return bySlug(slug) ? { page:'detail', slug } : { page:'product' }; }
+  return { page: ({ '':'home', home:'home', gallery:'gallery', product:'product', studio:'studio', checkout:'checkout' })[h] || 'home' };
+}
+function render(){
+  const r = parse();
+  closeAll();
+  if (r.page === 'detail') renderDetail(bySlug(r.slug));
+  if (r.page === 'checkout') renderCheckout();
+  $$('.page').forEach(p => p.classList.toggle('active', p.dataset.page === r.page));
+  const navKey = r.page === 'detail' ? 'product' : r.page;
+  $$('[data-nav]').forEach(a => { if (a.dataset.nav === navKey) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  $('#siteFooter').hidden = r.page === 'checkout';
+  document.title = r.page === 'detail' ? bySlug(r.slug).name + ' — LUMIÈRE' : $(`.page[data-page="${r.page}"]`).dataset.title;
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  if (r.page === 'home' && current && current !== 'home' && canAnimate()) playIntro(false);
+  current = r.page;
+}
+window.addEventListener('hashchange', () => { document.body.classList.add('routed'); render(); });
+window.addEventListener('scroll', () => $('#siteHeader').classList.toggle('scrolled', scrollY > 10), { passive:true });
+
+/* ---------- start ---------- */
+setupFilters();
+renderCart();
+render();
+(() => {
+  const first = parse().page === 'home' && canAnimate();
+  if (!first) { hero.classList.remove('intro'); document.body.classList.remove('intro-running'); }
+  document.documentElement.offsetWidth;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    document.documentElement.classList.remove('no-anim');
+    if (!first) return;
+    const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    Promise.race([fontsReady, new Promise(r => setTimeout(r, 1200))]).then(() => setTimeout(() => { hero.classList.remove('intro'); document.body.classList.remove('intro-running'); }, 150));
+  }));
+})();
+</script>
+</body>
+</html>
