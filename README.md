@@ -2,7 +2,7 @@
 
 Website for LUMIÈRE, a luxury jewelry studio in Chișinău. Designed in Figma and built as a static site: plain HTML, CSS and JavaScript, with no build step.
 
-**Live site:** https://USERNAME.github.io/lumiere/
+**Live site:** https://serjiklr.github.io/lumiere/
 
 ## Pages
 - Home, with the intro animation
